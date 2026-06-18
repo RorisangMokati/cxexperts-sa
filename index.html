@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CX Experts — South Africa's #1 Zendesk Partner</title>
+<meta name="description" content="CX Experts is South Africa's top Zendesk partner, specialising in customer experience solutions, contact centre implementation, and CX strategy.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* CX Experts Brand Colours */
+    --ink: #0B1A2F;
+    --ink-soft: #2C3E5A;
+    --paper: #F0F4FA;
+    --paper-raised: #FFFFFF;
+    --primary: #0063DF;
+    --primary-deep: #004BB5;
+    --primary-light: #E8F0FE;
+    --accent: #00A3A1;
+    --accent-deep: #007A78;
+    --line: #D6E0EA;
+    --line-dark: #1A2F4A;
+    --radius: 14px;
+    --max: 1160px;
+    font-size: 16px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  h1, h2, h3 {
+    font-family: 'Archivo Expanded', sans-serif;
+    font-weight: 800;
+    line-height: 1.08;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 99, 223, 0.18);
+    flex-shrink: 0;
+  }
+
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 26, 47, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    max-width: var(--max); margin: 0 auto;
+  }
+  .logo {
+    font-family: 'Archivo Expanded', sans-serif;
+    font-weight: 800; font-size: 1.15rem; color: #fff; letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: #C8D0DC; font-size: 0.92rem; font-weight: 500;
+    transition: color .15s ease;
+  }
+  .nav-links a:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--primary); color: #fff;
+    font-weight: 700; font-size: 0.92rem;
+    padding: 12px 22px; border-radius: 999px;
+    border: none; cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn:hover { background: var(--primary-deep); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
+  .btn-outline {
+    background: transparent; color: var(--primary); border: 1.5px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-light); border-color: var(--primary-deep); }
+  .nav .btn { padding: 10px 18px; font-size: 0.85rem; }
+  .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; padding: 4px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 88px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 22px;
+    padding-bottom: 64px;
+    position: relative; z-index: 2;
+  }
+  .hero .eyebrow { color: #7AA9E6; }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5.4vw, 3.8rem);
+    color: #fff;
+    max-width: 780px;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--accent);
+  }
+  .hero p.lead {
+    font-size: 1.1rem; color: #B6C4D6; max-width: 580px; margin: 0;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+
+  .pulse-track {
+    position: relative; height: 64px; width: 100%; margin-top: 28px;
+  }
+  .pulse-track svg { width: 100%; height: 100%; }
+  .pulse-dot {
+    animation: travel 5.5s linear infinite;
+    offset-path: path('M0,32 C140,4 260,60 420,32 S700,4 860,32 1040,60 1200,32');
+    offset-rotate: 0deg;
+  }
+  @keyframes travel {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot { animation: none; offset-distance: 40%; }
+    html { scroll-behavior: auto; }
+  }
+
+  section { padding: 84px 0; }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  .section-head .eyebrow { color: var(--primary-deep); margin-bottom: 14px; }
+  .section-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+  .section-head p { color: var(--ink-soft); font-size: 1.05rem; margin-top: 14px; }
+
+  /* ---------- WHAT WE DO ---------- */
+  .what { background: var(--paper); }
+  .what-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; }
+  .what p.body { font-size: 1.08rem; color: var(--ink-soft); max-width: 520px; }
+  .mini-pipeline {
+    display: flex; flex-direction: column; gap: 0;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px;
+  }
+  .mini-row {
+    display: flex; align-items: center; gap: 14px; padding: 14px 12px; position: relative;
+  }
+  .mini-row:not(:last-child)::after {
+    content: ""; position: absolute; left: 30px; bottom: -1px; width: 1px; height: 18px;
+    background: var(--line);
+  }
+  .mini-num {
+    font-family: 'Space Mono', monospace; font-weight: 700; font-size: 0.78rem;
+    color: #fff; background: var(--primary);
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .mini-row span.label { font-weight: 600; font-size: 0.96rem; }
+  .mini-row span.arrow { margin-left: auto; color: var(--ink-soft); opacity: 0.5; font-family: 'Space Mono', monospace; }
+
+  /* ---------- SERVICES ---------- */
+  .services { background: var(--ink); color: #fff; position: relative; }
+  .services .section-head .eyebrow { color: #7AA9E6; }
+  .services .section-head h2 { color: #fff; }
+  .services .section-head p { color: #9AA8BA; }
+
+  .service-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .service-track::before {
+    content: "";
+    position: absolute; top: 44px; left: 0; right: 0; height: 1px;
+    background: var(--line-dark);
+    z-index: 0;
+  }
+  .service-card {
+    position: relative; z-index: 1;
+    background: #132438;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    padding: 26px 20px 24px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+  .service-num {
+    font-family: 'Space Mono', monospace; font-weight: 700;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--ink); border: 2px solid var(--primary);
+    color: var(--primary);
+    display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+  .service-card h3 { font-size: 1.12rem; color: #fff; font-family: 'Inter', sans-serif; font-weight: 700; }
+  .service-card p { margin: 0; color: #9AA8BA; font-size: 0.94rem; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .tag {
+    font-family: 'Space Mono', monospace; font-size: 0.68rem;
+    color: #C8D0DC; background: #0A1A2F;
+    border: 1px solid var(--line-dark);
+    padding: 4px 9px; border-radius: 999px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact { background: var(--paper); }
+  .contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: start; }
+  .contact-info h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
+  .contact-info p { color: var(--ink-soft); margin-top: 14px; max-width: 420px; }
+  .info-line { display: flex; gap: 12px; margin-top: 28px; align-items: flex-start; }
+  .info-line .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-top: 7px; flex-shrink: 0;
+  }
+  .info-line strong { display: block; font-size: 0.95rem; }
+  .info-line span { color: var(--ink-soft); font-size: 0.92rem; }
+
+  form {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label {
+    font-size: 0.85rem; font-weight: 600; margin-bottom: 7px; display: block;
+  }
+  input, select, textarea {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.96rem;
+    background: #FCFCFB;
+    color: var(--ink);
+    transition: border-color .15s ease;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); outline: none; }
+  textarea { resize: vertical; min-height: 96px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; }
+  .check-pill {
+    display: flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 9px 14px; font-size: 0.86rem; cursor: pointer;
+    background: #FCFCFB;
+  }
+  .check-pill input { width: auto; margin: 0; }
+  .check-pill:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  .form-foot small { color: var(--ink-soft); font-size: 0.82rem; }
+  #form-status { font-size: 0.9rem; font-weight: 600; }
+  #form-status.ok { color: var(--accent); }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--ink); color: #9AA8BA; padding: 36px 0; }
+  .foot-row {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px; font-size: 0.86rem;
+  }
+  .foot-row .logo { font-size: 1rem; }
+
+  /* ---------- ZENDASK BADGE ---------- */
+  .badge-row {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.75rem;
+    color: #7AA9E6;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 880px) {
+    .what-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .service-track { grid-template-columns: 1fr; gap: 16px; }
+    .service-track::before {
+      top: 18px; bottom: 18px; left: 38px; right: auto; width: 1px; height: auto;
+    }
+    .field-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-links {
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: #0A1A2F; border-bottom: 1px solid var(--line-dark);
+      flex-direction: column; align-items: flex-start;
+      padding: 20px 24px 26px; gap: 18px;
+      transform: translateY(-12px); opacity: 0; visibility: hidden;
+      transition: all .2s ease;
+    }
+    .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; }
+    .nav-links .btn { width: 100%; }
+    .menu-toggle { display: block; }
+    .hero { padding-top: 72px; }
+    .hero-ctas .btn { width: 100%; }
+    .hero-ctas { flex-direction: column; }
+    section { padding: 60px 0; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 18px; }
+    form { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo">CX <span>EXPERTS</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#what">What we do</a>
+      <a href="#services">Services</a>
+      <a href="#contact" class="btn">Contact us</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">#1 Zendesk Partner in South Africa</span>
+      <h1>Customer experience <em>transformed.</em></h1>
+      <p class="lead">CX Experts empowers businesses to deliver exceptional customer experiences. As South Africa's top Zendesk partner, we specialise in tailored contact centre solutions that drive growth and foster lasting relationships.</p>
+      <div class="badge-row">
+        <span class="badge">⭐ Zendesk Certified</span>
+        <span class="badge">🏆 50+ Clients</span>
+        <span class="badge">🌍 Remote-first</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Get a free consultation</a>
+        <a href="#services" class="btn btn-ghost">Explore our services</a>
+      </div>
+      <div class="pulse-track" aria-hidden="true">
+        <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+          <path d="M0,32 C140,4 260,60 420,32 S700,4 860,32 1040,60 1200,32" fill="none" stroke="#1A2F4A" stroke-width="1.5"/>
+          <circle class="pulse-dot" r="5" fill="#0063DF"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="what" id="what">
+    <div class="wrap what-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:0;">
+          <span class="eyebrow">What we do</span>
+          <h2>Complete Zendesk and CX solutions.</h2>
+        </div>
+        <p class="body" style="margin-top:20px;">Whether you're implementing Zendesk for the first time, optimising your existing platform, or outsourcing your contact centre operations, our certified experts guide you every step of the way. We don't just set up software — we transform how you connect with customers.</p>
+      </div>
+      <div class="mini-pipeline">
+        <div class="mini-row"><span class="mini-num">01</span><span class="label">Zendesk implementation</span><span class="arrow">↓</span></div>
+        <div class="mini-row"><span class="mini-num">02</span><span class="label">Platform optimisation</span><span class="arrow">↓</span></div>
+        <div class="mini-row"><span class="mini-num">03</span><span class="label">Contact centre strategy</span><span class="arrow">↓</span></div>
+        <div class="mini-row"><span class="mini-num">04</span><span class="label">Ongoing support</span><span class="arrow">●</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Our expertise</span>
+        <h2>Four pillars of CX excellence.</h2>
+        <p>From strategy to support — we deliver end-to-end customer experience solutions built around Zendesk.</p>
+      </div>
+      <div class="service-track">
+
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>Zendesk Implementation</h3>
+          <p>Full setup, configuration, and deployment of Zendesk Suite — tailored to your business needs and customer journey.</p>
+          <div class="tag-row"><span class="tag">Zendesk Suite</span><span class="tag">Support</span><span class="tag">Sell</span></div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>Platform Optimisation</h3>
+          <p>Fine-tune your existing Zendesk setup with workflow automation, custom analytics, and performance improvements.</p>
+          <div class="tag-row"><span class="tag">Automation</span><span class="tag">Analytics</span><span class="tag">Workflows</span></div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>Contact Centre Strategy</h3>
+          <p>Design and build high-performing contact centres with the right processes, technology, and team structures.</p>
+          <div class="tag-row"><span class="tag">Omnichannel</span><span class="tag">AI</span><span class="tag">Quality</span></div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Ongoing Support</h3>
+          <p>Managed services, training, and dedicated support to keep your CX operations running at peak performance.</p>
+          <div class="tag-row"><span class="tag">Training</span><span class="tag">Managed</span><span class="tag">24/7</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow" style="color:var(--primary-deep);">Get in touch</span>
+        <h2>Ready to transform your customer experience?</h2>
+        <p>Tell us about your business and your CX goals. We'll come back with a tailored plan and a transparent quote.</p>
+        <div class="info-line"><span class="dot"></span><div><strong>Response time</strong><span>Within 2 business hours</span></div></div>
+        <div class="info-line"><span class="dot"></span><div><strong>Email</strong><span>hello@cxexperts.co.za</span></div></div>
+        <div class="info-line"><span class="dot"></span><div><strong>Based in</strong><span>South Africa, serving global clients</span></div></div>
+      </div>
+
+      <form name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="enquiryForm">
+        <input type="hidden" name="form-name" value="enquiry">
+        <p class="hp"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+        <div class="field-row">
+          <div>
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+        </div>
+
+        <div>
+          <label for="company">Company name</label>
+          <input type="text" id="company" name="company" autocomplete="organization">
+        </div>
+
+        <div>
+          <label>What do you need?</label>
+          <div class="checks">
+            <label class="check-pill"><input type="checkbox" name="need" value="Zendesk implementation"> Zendesk implementation</label>
+            <label class="check-pill"><input type="checkbox" name="need" value="Platform optimisation"> Platform optimisation</label>
+            <label class="check-pill"><input type="checkbox" name="need" value="Contact centre strategy"> Contact centre strategy</label>
+            <label class="check-pill"><input type="checkbox" name="need" value="Ongoing support"> Ongoing support</label>
+            <label class="check-pill"><input type="checkbox" name="need" value="Not sure"> Not sure yet</label>
+          </div>
+        </div>
+
+        <div>
+          <label for="message">Tell us about your business and CX goals</label>
+          <textarea id="message" name="message" placeholder="What's your business, and what customer experience challenges are you facing?"></textarea>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn">Send enquiry</button>
+          <small id="form-status">We reply within 2 business hours.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <a href="#top" class="logo">CX <span>EXPERTS</span></a>
+    <span>South Africa's #1 Zendesk Partner — Customer experience, transformed.</span>
+    <span>&copy; <span id="year"></span> CX Experts</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+    toggle.textContent = '☰';
+  }));
+
+  const form = document.getElementById('enquiryForm');
+  const status = document.getElementById('form-status');
+  function handleSubmit(e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    fetch('/', { method: 'POST', body: data })
+      .then((response) => {
+        if (!response.ok) throw new Error('Form endpoint not available');
+        status.textContent = "Thanks — we've got your enquiry. We'll reply within 2 business hours.";
+        status.classList.add('ok');
+        form.reset();
+      })
+      .catch(() => {
+        form.removeEventListener('submit', handleSubmit);
+        form.submit();
+      });
+  }
+  form.addEventListener('submit', handleSubmit);
+</script>
+
+</body>
+</html>
